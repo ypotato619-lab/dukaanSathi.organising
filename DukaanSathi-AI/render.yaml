@@ -1,0 +1,32 @@
+databases:
+  - name: dukaansathi-db
+    plan: free
+    databaseName: dukaansathi
+    user: dukaansathi_user
+
+services:
+  - type: web
+    name: dukaansathi-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: dukaansathi-db
+          property: connectionString
+      - key: FRONTEND_ORIGINS
+        value: https://your-dukaansathi-app.vercel.app
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: ENABLE_SCHEDULER
+        value: "true"
+      - key: REMINDER_INTERVAL_MINUTES
+        value: "60"

@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #172b27;
+  background: #f7f9f7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+.font-display {
+  font-family: 'Manrope', 'DM Sans', sans-serif;
+}
+
+.sidebar {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #0f2438 0%, #123b35 42%, #0f302b 100%);
+  color: #fff;
+}
+
+.nav-link {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 11px;
+  border-radius: 10px;
+  padding: 9px 12px;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
+}
+
+.nav-link-active {
+  background: rgba(217, 249, 157, 0.16);
+  color: #d9f99d;
+  font-weight: 700;
+}
+
+.nav-link-active:before {
+  position: absolute;
+  left: -12px;
+  height: 26px;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: #d9f99d;
+  content: '';
+}
+
+.panel {
+  border: 1px solid #e6ede9;
+  border-radius: 16px;
+  background: #fff;
+  padding: 20px;
+  box-shadow: 0 8px 28px rgba(15, 36, 56, 0.04);
+}
+
+.form-control,
+.auth-input-wrap input {
+  width: 100%;
+  border: 1px solid #dce6e0;
+  border-radius: 10px;
+  background: #fff;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: #172b27;
+  outline: none;
+  transition: border 0.15s, box-shadow 0.15s;
+}
+
+.auth-input-wrap input {
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+.form-control:focus,
+.auth-input-wrap input:focus {
+  border-color: #1e8e65;
+  box-shadow: 0 0 0 3px rgba(30, 142, 101, 0.12);
+}
+
+.form-control::placeholder,
+.auth-input-wrap input::placeholder {
+  color: #9ba8a0;
+}
+
+.auth-input-wrap {
+  padding-left: 0;
+}
+
+@media (max-width: 767px) {
+  .sidebar {
+    width: 270px;
+    box-shadow: 12px 0 30px rgba(0, 0, 0, 0.18);
+  }
+  .sidebar-mobile-open {
+    display: flex !important;
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 50;
+  }
+  .sidebar:not(.sidebar-mobile-open) {
+    display: none;
+  }
+}
